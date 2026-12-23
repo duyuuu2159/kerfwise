@@ -16,7 +16,11 @@ python dist/kerfwise.pyz plan examples/工坊.json --lang zh -o out/studio
 python dist/kerfwise.pyz check out/studio --job examples/工坊.json
 ```
 
-已经拿到 `kerfwise.pyz` 时省略第一步，按实际路径调用。也可在虚拟环境中
+已有 `kerfwise.pyz` 时，跳过第一步，按实际路径运行后两条命令。
+构建脚本不会覆盖已有文件。若提示 `FileExistsError`，可用
+`python tools/portable.py dist/kerfwise-new.pyz` 另存一份，再把后两条命令中的包路径改为 `dist/kerfwise-new.pyz`。
+
+也可在虚拟环境中
 `python -m pip install .`，下文命令即可直接使用 `kerfwise`。
 已有 wheel 时可离线安装：
 `python -m pip install --no-index --no-deps kerfwise-0.1.0-py3-none-any.whl`。
@@ -75,4 +79,27 @@ kerfwise check out/labels --job examples/gallery-next.json --inventory out/frame
 
 本工具仅用于直线一维排料，不处理斜切几何、缺陷、夹持区、公差及纹理，不提供承重、施工、设备操作或安全建议。请自行核对实物与预留，不能把图当作实物尺寸模板。
 
-安装后可用 `python -m unittest discover -s tests -v` 运行测试，包括 350 组独立穷举比对及 SVG 图形比例核验。
+## 本地运行测试
+
+已安装项目时，在项目根目录运行：
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+未安装项目时，在项目根目录按系统选择下面一组命令，让 Python 从 `src` 加载本地代码。
+
+**macOS / Linux**
+
+```sh
+PYTHONPATH=src python -m unittest discover -s tests -v
+```
+
+**Windows PowerShell**（在新窗口中运行，关闭窗口后环境变量设置即失效）
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m unittest discover -s tests -v
+```
+
+测试包括 350 组独立穷举比对及 SVG 图形比例核验。
