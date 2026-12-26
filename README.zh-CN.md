@@ -1,3 +1,5 @@
+> **维护地址已变更。** [查看新版源码和文档](https://github.com/duyuuu2159/opensource-lab/blob/main/kits/kerfwise/README.zh-CN.md) · 本仓库保留原有版本与提交记录。
+
 # Kerfwise · 一维切料与余料复用
 
 [English](README.md) · [中文订单](examples/工坊.json) · [算法说明](docs/model.md) · [MIT](LICENSE)

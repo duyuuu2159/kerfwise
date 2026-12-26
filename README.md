@@ -1,3 +1,5 @@
+> **Development has moved.** [Open the maintained project](https://github.com/duyuuu2159/opensource-lab/tree/main/kits/kerfwise). This repository preserves the original versions and history.
+
 # Kerfwise
 
 **A cut list you can audit, and a remnant shelf the next job can use.**
